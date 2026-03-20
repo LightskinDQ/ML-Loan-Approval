@@ -36,7 +36,23 @@ def encode_education(df: pd.DataFrame) -> pd.DataFrame:
 
     return df
 
-# One-hot encode nominal categrical variables 
+
+# Encode binary categorical variables
+def encode_binary_variables(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.copy()
+
+    binary_mappings = {
+        "previous_loan_defaults_on_file": {"No": 0, "Yes": 1}
+    }
+
+    for col, mapping in binary_mappings.items():
+        if col in df.columns:
+            df[col] = df[col].map(mapping)
+
+    return df
+
+
+# One-hot encode nominal categorical variables 
 def encode_nominal_variables(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
 
@@ -48,13 +64,15 @@ def encode_nominal_variables(df: pd.DataFrame) -> pd.DataFrame:
 
     return df
 
-# Seperate predictors and target
+
+# Separate predictors and target
 def separate_features_target(df: pd.DataFrame):
     X = df.drop(columns=["loan_status"])
     y = df["loan_status"]
     return X, y
 
-#Save cleaned dataframe to CSV
+
+# Save cleaned dataframe to CSV
 def save_processed_data(df: pd.DataFrame, output_path: Path) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(output_path, index=False)
@@ -70,6 +88,7 @@ def main():
     df = orig_df.copy()
     df = clean_data(df)
     df = encode_education(df)
+    df = encode_binary_variables(df)
     df = encode_nominal_variables(df)
 
     X, y = separate_features_target(df)
@@ -85,6 +104,10 @@ def main():
 
     print("\nCleaned preview:")
     print(df.head())
+
+    print("\nRemaining object columns:")
+    print(df.select_dtypes(include=["object"]).columns.tolist())
+
     print("Feature matrix shape:", X.shape)
     print("Target vector shape:", y.shape)
 
