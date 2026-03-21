@@ -48,10 +48,8 @@ def plot_metric_comparison(df_results, metric, output_dir):
 
     print(f"\nSaved {metric} plot to: {file_path}")
 
+# Creates confusion matrix for each model 
 def plot_confusion_matrix(y_true, y_pred, model_name, output_dir="reports/figures"):
-    """
-    Create and save a confusion matrix for a model.
-    """
     output_dir = Path(output_dir)
 
     # Compute confusion matrix
@@ -67,7 +65,7 @@ def plot_confusion_matrix(y_true, y_pred, model_name, output_dir="reports/figure
 
     plt.tight_layout()
 
-    # Save figure
+    # Save figure into reports/figures directory
     file_path = output_dir / f"{model_name}_confusion_matrix.png"
     plt.savefig(file_path)
     plt.close()
