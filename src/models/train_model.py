@@ -1,10 +1,7 @@
 from pathlib import Path
 import pandas as pd
-from pandas.core.common import random_state
 
-from preprocessing_data.pre_process import separate_features_target
-
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.tree import DecisionTreeClassifier
@@ -23,7 +20,7 @@ def split_data(X: pd.DataFrame, y: pd.Series):
     return train_test_split( X, y, test_size=0.2, random_state=42, stratify=y )
 
 
-#Train the chosen models: Logistic Regression, Decision Tree, and Random Forest.
+# Train models and tune Random Forest using GridSearchCV
 def train_models(X_train: pd.DataFrame, y_train: pd.Series):
     scaler = StandardScaler()
     X_train_scaled = scaler.fit_transform(X_train)
@@ -34,18 +31,32 @@ def train_models(X_train: pd.DataFrame, y_train: pd.Series):
     decision_tree_model = DecisionTreeClassifier(random_state=42)
     decision_tree_model.fit(X_train, y_train)
 
-    random_forest_model = RandomForestClassifier(
-        n_estimators=100,
-        random_state=42
+    rf_param_grid = {
+        "n_estimators": [50, 100, 200],
+        "max_depth": [None, 10, 20],
+        "min_samples_split": [2, 5],
+        "min_samples_leaf": [1, 2]
+    }
+
+    rf_grid = GridSearchCV(
+        RandomForestClassifier(random_state=42),
+        param_grid=rf_param_grid,
+        cv=5,
+        scoring="f1",
+        n_jobs=-1
     )
-    random_forest_model.fit(X_train, y_train)
+    rf_grid.fit(X_train, y_train)
+
+    random_forest_model = rf_grid.best_estimator_
+
+    print("Best Random Forest parameters:", rf_grid.best_params_)
 
     models = {
         "Logistic Regression": logistic_model,
         "Decision Tree": decision_tree_model,
         "Random Forest": random_forest_model
     }
-    
+
     return models, scaler
 
 #evaluate a single model and return metrics
@@ -84,8 +95,8 @@ def print_results(results: dict):
         print(f"F1 Score : {metrics['f1_score']:.4f}")
 
 
-#finds the best model based on the accuracy metric
+#finds the best model based on the f1_score metric (tuned random forest off of f1_score)
 def find_best_model(results: dict):
-    best_model_name = max(results, key=lambda name: results[name]["accuracy"])
+    best_model_name = max(results, key=lambda name: results[name]["f1_score"])
     return best_model_name
         
