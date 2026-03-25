@@ -1,5 +1,4 @@
 from pathlib import Path
-from xml.parsers.expat import model
 
 from models.train_model import (
     load_data,
@@ -72,7 +71,7 @@ def main():
     best_model_name = find_best_model(results)
     best_model = models[best_model_name]
 
-    print(f"\nBest Model: {best_model_name}")
+    print(f"\nBest Model: {best_model}")
     
 
 if __name__ == "__main__":
