@@ -8,30 +8,15 @@ Since the dataset we found was synthetic it was nearly clean and we didn't have 
 
 ## Data Pre-processing
 
-Some issues to consider to be included:
-- Are there missing values in your data? Is there any pattern in whether or not a particular value is missing? How will the missing values be dealt with? 
+When preprocessing the data we first started by checking for any null values or weird data. Using df.info() we found that there were no null values and we weren't missing any data. However when we dug deeper and ran df.describe() we saw that the age range was really high. There were several people over 90 years old with some as old as 144. Realistically these people aren't even alive and therefore not applying for loans so we decided to fix these outliers by changing all their ages to be capped at 90.
 
-- Are there problems because of data size (rows or columns)? Are some algorithms more affected? Can you come up with any solutions?
+We didn't find any problems with the data size, we found that there were enough variables and enough rows that we weren't over or underfitting the model. However, what we did have to do was transform the categorical variables into numerical values.
 
-- If you are doing any clustering, are there clusters in the data? How many? How well separated are they? Do different methods agree on the number of clusters?
-
-- Is scaling of the variables an issue? For what methods?
-
-- Are there outliers in the data? How did you deal with them? 
-
-- Does transforming the data simplify any analysis?
+There we're 3 different kinds of categroical variables we had to do this to and used 2 different methods. The first variable was preson_education where we had to use Ordinal Encoding because it had a natural order where; High School < Bachelor < Masters etc. Then for previous_loan_defaults_on_file we did Binary Encoding maping a no to 0 and a yes to 1. Finally for the nominal variables we did One-Hot Encoding that created binary columns for each possible values.
 
 ## Exploratory Data Analysis and Visualisations 
 
-Some of the steps, included here:
+When exploring the data we used several different techniques to understand patterns, help us find trends, identify correlations, and reduce dimensiality. 
 
-- Data visualization: Data visualization is the process of creating graphs and charts to help you understand the patterns and trends in the data. This step can help you identify outliers and anomalies in the data.
-
-- Statistical analysis: Statistical analysis involves applying statistical methods to the data to identify patterns, trends, and relationships. This step can help you identify correlations between variables and understand the distribution of the data.
-
-- Feature selection: Feature selection is the process of selecting the most important variables that will be used in the machine learning model. This step can help you identify which variables are most predictive and which variables can be ignored.
-
-- Dimensionality reduction: Dimensionality reduction is the process of reducing the number of variables in the data set. This step can help you reduce the complexity of the model and improve its performance.
-
-
-## Other Related Sections (Optional)
+To visualize the data we used several different pandas and numpy methods that let us get a better understanding of the relationships between the columns and rows, what the data looked like and more. It was through this that we found out that we needed to encode the categorical variables and remove things like person_gender, because banks don't to use that as a metric (it's unethical) and so should be removed for the sake of being more realistic and closer to what a real world scenario would look like. 
+This also helped us to identify the rows that had an insanely high age as mentioned above and cap those values. Later on it led us to understand what our target variable should be and helped us do feature engine because it helped us see that we should remove the interest rate variable because it would give the model too large of a clue as to whether someone got approved or not.
