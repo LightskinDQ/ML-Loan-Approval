@@ -72,7 +72,7 @@ def main():
     best_model = models[best_model_name]
 
     print(f"\nBest Model: {best_model}")
-    
+
 
 if __name__ == "__main__":
     main()
