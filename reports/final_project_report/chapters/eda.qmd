@@ -1,8 +1,10 @@
 # Pre-Processing and Exploratory Data Analysis
-Once you have your dataset, you need to preprocess it to make it suitable for machine learning. This includes cleaning the data, handling missing values, encoding categorical variables, and scaling numerical features. This step is crucial as the accuracy of your model will depend on the quality of your data. 
 
 
 ## Dataset Collection
+Once we got our dataset from kaggle, we need to preprocess it to make it suitable for machine learning. This includes cleaning the data, handling missing values, encoding categorical variables, and scaling numerical features. This step is crucial as the accuracy of our model depends on the quality of our data. 
+
+Since the dataset we found was synthetic it was nearly clean and we didn't have to go through a large cleaning process. However, there were still some issues we found with it and needed to address.
 
 ## Data Pre-processing
 
