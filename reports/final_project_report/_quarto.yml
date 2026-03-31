@@ -1,18 +1,18 @@
 project:
-  type: book              # keep book features & numbering
-  output-dir: _output       # put everything in one place
+  type: book # keep book features & numbering
+  output-dir: _output # put everything in one place
 
   render:
-    - index.qmd            
+    - index.qmd
 book:
-  title: "Final Project Report"  # Change to your title of the project
+  title: "CP322 Machine LearningFinal Project Report" # Change to your title of the project
   subtitle: Sub-title of the Project. # Change to your sub-title of the project
-  author: "Name of Student(s)"
-  date: May 18, 2025
+  author: "Dillon Quick, Pedro Soares"
+  date: April 1, 2026
   reader-mode: true
   page-footer:
     left: |
-      Yadav, M., & Sehra, S. S. (2025). 
+      Yadav, M., & Sehra, S. S. (2025).
     right: |
       This book template was built with <a href="https://quarto.org/">Quarto</a>, Courtesy Dr. Sukhjit Singh Sehra.
   # cover-image: cover.jpg
@@ -74,12 +74,10 @@ format:
     include-in-header:
       text: |
         % delete. this is for the example w CZ diacritics
-        \usepackage{babel}  
-
+        \usepackage{babel}
 
   # ── 3. EPUB (single file) ────────────────────────────────
   # epub:
   #   cover-image: img/coverpage.png     # optional—remove if you don’t have one
   #   toc: true
   #   embed-resources: true
-
