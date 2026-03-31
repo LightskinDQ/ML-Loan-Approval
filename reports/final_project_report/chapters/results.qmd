@@ -2,7 +2,7 @@
 
 ## Description of the Models
 
-Logistic Regression was used as a baseline linear classifier and was trained on standardized features using `StandardScaler`, with `max_iter=1000` and `random_state=42`. A Decision Tree classifier was also trained using `random_state=42` to capture non-linear relationships in the data. In addition, a Random Forest classifier was implemented as an ensemble method to improve predictive performance and reduce overfitting. The Random Forest model was further optimized using GridSearchCV to find the best hyperparameters, including `n_estimators`, `max_depth`, and `min_samples_split`, with `random_state=42` for reproducibility.
+Logistic Regression was used as a baseline linear classifier and was trained on standardized features using StandardScaler, with max_iter=1000 and random_state=42. A Decision Tree classifier was also trained using random_state=42 to capture non-linear relationships in the data. In addition, a Random Forest classifier was implemented as an ensemble method to improve predictive performance and reduce overfitting. The Random Forest model was further optimized using GridSearchCV to find the best hyperparameters, including n_estimators, max_depth, and min_samples_split, with random_state=42 for reproducibility.
 
 ## Performance Metrics
 
@@ -54,7 +54,6 @@ Confusion matrix for the Logistic Regression model, demonstrating more balanced 
 Confusion matrix for the Random Forest model, illustrating strong overall performance with high true positive and true negative rates, indicating a well-balanced model that minimizes both false positives and false negatives.
 :::
 
-
 ## Sensitivity Analysis
 Initially, model selection was based on accuracy, which identified Logistic Regression as the best-performing model. However, when the evaluation metric was changed to F1-score—providing a more balanced measure of precision and recall, the results shifted. 
 
@@ -62,6 +61,11 @@ Additionally, hyperparameter tuning was applied to the Random Forest model using
 
 These findings highlight the importance of using appropriate evaluation metrics and tuning techniques, particularly in real-world scenarios such as loan approval prediction, where balanced performance and generalization are critical. This reinforces that model selection should not rely on a single metric, as different evaluation criteria can lead to different conclusions about model performance.
 
+Initially, model selection was based on accuracy, which identified Logistic Regression as the best-performing model. However, when the evaluation metric was changed to F1-score—providing a more balanced measure of precision and recall, the results shifted. 
+
+Additionally, hyperparameter tuning was applied to the Random Forest model using GridSearchCV. After tuning, the Random Forest model outperformed Logistic Regression across key metrics, including F1-score. This demonstrates that model performance is sensitive to both the choice of evaluation metric and the selection of hyperparameters.
+
+These findings highlight the importance of using appropriate evaluation metrics and tuning techniques, particularly in real-world scenarios such as loan approval prediction, where balanced performance and generalization are critical. This reinforces that model selection should not rely on a single metric, as different evaluation criteria can lead to different conclusions about model performance.
 
 
 
