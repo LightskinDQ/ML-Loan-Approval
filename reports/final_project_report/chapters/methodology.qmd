@@ -46,10 +46,16 @@ So we chose F1 Score because it is a balance of these 2 situations giving us the
 
 ## Model Optimization
 
-Based on the results of the model evaluation, the next step is to optimize the model to improve its performance. This involves making changes to the model's architecture, tuning the hyperparameters, and retraining the model.
+Optimization focused on hyperparameter tuning, particularly for the Random Forest model, as it showed a stronger performance compared to the other models. GridSearchCV was used to systematically search for the optimal combination of hyperparameters. The parameters tuned included the number of trees in the forest (n_estimators), the maximum depth of each tree (max_depth), the minimum number of samples required to split a node (min_samples_split), and the minimum number of samples required at a leaf node (min_samples_leaf). A 5-fold cross-validation approach was used during this process, with the F1-score selected as the evaluation metric to ensure a balanced assessment of precision and recall. As a result, the optimized Random Forest model achieved improved performance compared to its initial configuration and outperformed the Logistic Regression and Decision Tree models across majority of the evaluation metrics.
 
 ## Final Model Building
 
-Once the model is optimized, the final step is to fit the model and report final test error for each model
+::: {#tbl:res}
+| Model               | Accuracy | Test Error |
+| ------------------- | -------- | ---------- |
+| Logistic Regression | 0.8992   | 0.1008     |
+| Decision Tree       | 0.9004   | 0.0996     |
+| Random Forest       | 0.9308   | 0.0692     |
 
-Present the information with support Screen Shots/ Figures (Each Figure must be numbered and Description of Figure must be provided)
+The table shows the final test error scores for each model, with Random Forest achieving the lowest test error of 0.0692, indicating it has the best generalization performance among the models evaluated. 
+:::
