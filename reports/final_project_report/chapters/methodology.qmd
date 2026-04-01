@@ -50,12 +50,13 @@ Optimization focused on hyperparameter tuning, particularly for the Random Fores
 
 ## Final Model Building
 
-::: {#tbl:res}
 | Model               | Accuracy | Test Error |
 | ------------------- | -------- | ---------- |
 | Logistic Regression | 0.8992   | 0.1008     |
 | Decision Tree       | 0.9004   | 0.0996     |
 | Random Forest       | 0.9308   | 0.0692     |
 
+: Test Error Model Comparison {#tbl-results}
+
+
 The table shows the final test error scores for each model, with Random Forest achieving the lowest test error of 0.0692, indicating it has the best generalization performance among the models evaluated. 
-:::

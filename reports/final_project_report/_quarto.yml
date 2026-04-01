@@ -6,7 +6,7 @@ project:
     - index.qmd
 book:
   title: "CP322 Machine LearningFinal Project Report" # Change to your title of the project
-  subtitle: Sub-title of the Project. # Change to your sub-title of the project
+  subtitle: Loan Approval Prediction. # Change to your sub-title of the project
   author: "Dillon Quick, Pedro Soares"
   date: April 1, 2026
   reader-mode: true
@@ -51,7 +51,7 @@ format:
     titlepage-header: "The Publisher"
     # Change the following to your names
     titlepage-footer: |
-      last name, first name; last name, first name of authors\
+      Quick, Dillon; Soares, Pedro\
     coverpage: "great-wave"
     coverpage-bg-image: "_extensions/nmfs-opensci/titlepage/images/TheGreatWaveoffKanagawa.jpeg"
     coverpage-title: "Project Report"
