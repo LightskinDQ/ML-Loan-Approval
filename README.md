@@ -3,22 +3,23 @@
 Project Instructions
 ==============================
 
-This repo contains the instructions for a machine learning project. 
+Youtube link: https://youtu.be/HBTvIt_8wzs
+
+This repo contains the instructions for a machine learning project.
 
 **Do Not Forget to mention the Python Version being used and complete the requirements.txt fil**
 
-Project Organization
-------------
+## Project Organization
 
     ├── README.md          <- The top-level README for describing highlights for using this ML project.
     │
     ├── notebooks          <- Jupyter notebooks. Naming convention should snake case.
     │
-    ├── reports            
+    ├── reports
     │   └── figures        <- Generated graphics and figures to be used in reporting
     │   └── README.md      <- Youtube Video Link
     │   └── final_project_report <- final report .pdf format and supporting files
-    │   └── presentation   <-  final power point presentation 
+    │   └── presentation   <-  final power point presentation
     |
     ├── requirements.txt   <- The requirements file for reproducing the analysis environment, e.g.
     │                         generated with `pip freeze > requirements.txt`
@@ -41,11 +42,8 @@ Project Organization
        │   └── train_model.py
        │
        └── visualization  <- Scripts to create exploratory and results oriented visualizations
-       │   └── visualize.py  
+       │   └── visualize.py
        │
        └── main.py  <- main script to run all the models and call appropriate functions
        |
        ├── LICENSE  <- LICENSE terms to be included for the use of the source code distribution
-
-
-
